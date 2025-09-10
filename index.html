@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Discipulado Uno a Uno</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="./styles.css" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>Discipulado Uno a Uno</h1>
+  </header>
+
+  <!-- LOGIN -->
+  <section id="loginSection" class="card">
+    <h2>Iniciar sesión</h2>
+    <form id="loginForm">
+      <input id="codigoAcceso" type="password" placeholder="Código de acceso" required>
+      <button type="submit">Ingresar</button>
+    </form>
+    <p id="loginMsg" class="muted"></p>
+  </section>
+
+  <!-- APP -->
+  <section id="appSection" class="hidden">
+    <div class="card">
+      <div class="row">
+        <div>Discipulador: <strong id="discName"></strong></div>
+        <div class="spacer"></div>
+        <button data-tab="carga" class="tabBtn">Cargar encuentro</button>
+        <button data-tab="historial" class="tabBtn">Historial</button>
+        <button data-tab="resumen" class="tabBtn">Resumen</button>
+      </div>
+    </div>
+
+    <!-- CARGA -->
+    <div id="tab-carga" class="card">
+      <h3>Nuevo encuentro</h3>
+      <form id="encuentroForm">
+        <div class="row">
+          <label>Discípulo
+            <select id="selDiscipulo" required></select>
+          </label>
+          <label>Lección
+            <select id="selLeccion" required></select>
+          </label>
+          <label>Fecha
+            <input id="inpFecha" type="date" required>
+          </label>
+          <label>Hora (aprox.)
+            <input id="inpHora" type="time">
+          </label>
+        </div>
+        <label>Observaciones (máx. 500)
+          <textarea id="inpObs" rows="3" maxlength="500" placeholder="Notas del encuentro"></textarea>
+        </label>
+        <button type="submit">Guardar</button>
+        <span id="saveMsg" class="muted"></span>
+      </form>
+    </div>
+
+    <!-- HISTORIAL -->
+    <div id="tab-historial" class="card hidden">
+      <h3>Historial</h3>
+      <div class="row">
+        <label>Filtrar por discípulo
+          <select id="filterDisc"></select>
+        </label>
+      </div>
+      <table class="table">
+        <thead>
+          <tr><th>Fecha</th><th>Hora</th><th>Discípulo</th><th>Lección</th><th>Obs</th><th></th></tr>
+        </thead>
+        <tbody id="tbodyHist"></tbody>
+      </table>
+    </div>
+
+    <!-- RESUMEN -->
+    <div id="tab-resumen" class="card hidden">
+      <h3>Resumen de progreso</h3>
+      <table class="table">
+        <thead><tr><th>Discípulo</th><th>Completadas</th><th>Total</th><th>Última fecha</th></tr></thead>
+        <tbody id="tbodyResumen"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <script src="./app.js"></script>
+</body>
+</html>
