@@ -7,7 +7,6 @@
   --pri2:#1e40af; 
 }
 
-
 * { box-sizing: border-box; }
 html { font-size: 16px; }
 body { 
@@ -33,7 +32,6 @@ h1 { margin:0; font-size: 1.6rem; }
 h2 { margin: 0 0 0.6rem; }
 h3 { margin-top:0; }
 
-
 section { 
   max-width: 90vw; 
   margin: 3vh auto; 
@@ -44,7 +42,6 @@ section {
   gap: 2rem;
 }
 
-
 .card { 
   background:var(--card); 
   border-radius: 1rem; 
@@ -54,7 +51,6 @@ section {
   width: 100%; 
   max-width: 42rem; 
 }
-
 
 .row { 
   display:grid; 
@@ -86,7 +82,9 @@ button {
   border:none; 
   cursor:pointer; 
   transition: background 0.2s;
+  margin-top: 0.6rem;
 }
+
 button:hover { background:var(--pri2); }
 
 
